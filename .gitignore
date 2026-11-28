@@ -9,3 +9,25 @@
 *.map
 archive/
 references/component-screenshots/
+
+# Local experiments and generated working files
+/.tmp/
+/output/
+/tmp/
+/firmware/.toolchains/
+/firmware/arduino_rotor_clock/
+/firmware/arduino_rotor_date/
+/firmware/arduino_rotor_portrait/
+/firmware/arduino_stationary_15_18hz/
+/firmware/arduino_stationary_30hz/
+/firmware/arduino_stationary_autostart/
+/firmware/arduino_stationary_local/
+/firmware/arduino_wifi_check/
+/firmware/compiler_error.txt
+/firmware/compiler_version.txt
+/firmware/src/rotor_highrate_test/
+/firmware/src/rotor_logo_rate_test/
+/firmware/src/rotor_logo_test/
+/firmware/src/stationary_speed_test/
+**/__pycache__/
+/hardware/pcb/gerber/pcb-s2-rev-c/FlyingProbeTesting.json
