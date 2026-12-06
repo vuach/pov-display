@@ -30,4 +30,6 @@ references/component-screenshots/
 /firmware/src/rotor_logo_test/
 /firmware/src/stationary_speed_test/
 **/__pycache__/
+/firmware/pov_rotor/wifi_config.h
+/firmware/pov_stator/wifi_config.h
 /hardware/pcb/gerber/pcb-s2-rev-c/FlyingProbeTesting.json

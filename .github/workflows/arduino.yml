@@ -1,0 +1,38 @@
+name: Arduino ESP32-C3
+
+on:
+  push:
+    paths:
+      - "firmware/**"
+      - ".github/workflows/arduino.yml"
+  pull_request:
+    paths:
+      - "firmware/**"
+      - ".github/workflows/arduino.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sketch: [pov_stator, pov_rotor]
+    env:
+      ESP32_INDEX: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 board support
+        run: |
+          arduino-cli core update-index --additional-urls "$ESP32_INDEX"
+          arduino-cli core install esp32:esp32@3.3.13 --additional-urls "$ESP32_INDEX"
+      - name: Generate build-only Wi-Fi configuration
+        run: |
+          password="$(openssl rand -hex 12)"
+          for board in pov_rotor pov_stator; do
+            printf '#pragma once\n#define POV_WIFI_PASSWORD "%s"\n' "$password" > "firmware/$board/wifi_config.h"
+          done
+      - name: Compile sketch
+        run: arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc,PartitionScheme=huge_app "firmware/${{ matrix.sketch }}"
